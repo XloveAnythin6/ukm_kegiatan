@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Daftar Kegiatan UKM</h2>
+
+</div>
+
+<div class="menu">
+
+<button onclick="window.location='tambah.html'">
+Tambah Kegiatan
+</button>
+
+<button onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<br>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nama Kegiatan</th>
+<th>Tanggal</th>
+<th>Lokasi</th>
+</tr>
+</thead>
+
+<tbody id="data"></tbody>
+
+</table>
+
+<script>
+
+async function loadData(){
+
+const token =
+localStorage.getItem('token');
+
+const res = await fetch(
+'http://localhost:5000/api/kegiatan',
+{
+headers:{
+Authorization:
+'Bearer '+token
+}
+}
+);
+
+const kegiatan =
+await res.json();
+
+let html='';
+
+kegiatan.forEach(item=>{
+
+html+=`
+<tr>
+<td>${item.id}</td>
+<td>${item.nama_kegiatan}</td>
+<td>${item.tanggal}</td>
+<td>${item.lokasi}</td>
+</tr>
+`;
+
+});
+
+document.getElementById('data').innerHTML =
+html;
+
+}
+
+function logout(){
+
+localStorage.removeItem('token');
+
+window.location='login.html';
+
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>

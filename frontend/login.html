@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Login</h2>
+
+<input
+id="email"
+placeholder="Masukkan email">
+
+<br><br>
+
+<input
+id="password"
+type="password"
+placeholder="Masukkan password">
+
+<br><br>
+
+<button onclick="login()">
+Login
+</button>
+
+<br><br>
+
+<a href="register.html">
+Belum punya akun? Register
+</a>
+
+</div>
+
+<script>
+
+async function login(){
+
+const res = await fetch(
+'http://localhost:5000/api/auth/login',
+{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+email:document.getElementById('email').value,
+password:document.getElementById('password').value
+})
+}
+);
+
+const data = await res.json();
+
+if(data.token){
+
+localStorage.setItem(
+'token',
+data.token
+);
+
+window.location='dashboard.html';
+
+}else{
+
+alert(data.message);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

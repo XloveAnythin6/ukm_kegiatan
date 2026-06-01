@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tambah Kegiatan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Tambah Kegiatan</h2>
+
+<input
+id="nama"
+placeholder="Contoh: Studi Banding UTY x UMPWR">
+
+<br><br>
+
+<input
+id="tanggal"
+type="date">
+
+<br><br>
+
+<input
+id="lokasi"
+placeholder="Contoh: Universitas Muhammadiyah Purworejo">
+
+<br><br>
+
+<button onclick="simpan()">
+Simpan
+</button>
+
+<br><br>
+
+<button onclick="window.location='dashboard.html'">
+Kembali
+</button>
+
+</div>
+
+<script>
+
+async function simpan(){
+
+const token =
+localStorage.getItem('token');
+
+const res = await fetch(
+'http://localhost:5000/api/kegiatan',
+{
+method:'POST',
+
+headers:{
+'Content-Type':'application/json',
+Authorization:
+'Bearer '+token
+},
+
+body:JSON.stringify({
+
+nama_kegiatan:
+document.getElementById('nama').value,
+
+tanggal:
+document.getElementById('tanggal').value,
+
+lokasi:
+document.getElementById('lokasi').value
+
+})
+}
+);
+
+const data =
+await res.json();
+
+alert(data.message);
+
+window.location=
+'dashboard.html';
+
+}
+
+</script>
+
+</body>
+</html>
