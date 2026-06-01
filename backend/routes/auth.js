@@ -47,17 +47,21 @@ router.post("/login",(req,res)=>{
     } = req.body;
 
     db.query(
-        "SELECT * FROM users WHERE email=?",
-        [email],
-        (err,result)=>{
+    "SELECT * FROM users WHERE email=?",
+    [email],
+    (err,result)=>{
 
-            if(result.length===0){
+        if(err){
+            return res.status(500).json(err);
+        }
 
-                return res.status(404).json({
-                    message:"User tidak ditemukan"
-                });
+        if(result.length===0){
 
-            }
+            return res.status(404).json({
+                message:"User tidak ditemukan"
+            });
+
+        }
 
             const user = result[0];
 
